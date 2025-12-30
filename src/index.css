@@ -1,0 +1,156 @@
+:root {
+  --main-color: #213448;
+  --secondary-color: #547792;
+  --bg-color: #94B4C1;
+  --support-color: #EAE0CF;
+  --card-bg: #213448;
+  --text-primary: #EAE0CF;
+  --text-secondary: #94B4C1;
+  --accent-color: #547792;
+  --accent-glow: #547792;
+  --danger: #d32f2f;
+  --success: #2e7d32;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--main-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- COOL NAVBAR --- */
+nav {
+  background: var(--main-color);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--secondary-color);
+  box-shadow: 0 4px 20px rgba(33, 52, 72, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 15px 40px !important;
+}
+
+nav a {
+  transition: all 0.3s ease;
+  color: var(--support-color) !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--secondary-color) !important;
+  text-shadow: 0 0 10px rgba(84, 119, 146, 0.5);
+}
+
+/* --- CARDS WITH HOVER EFFECTS --- */
+.event-card {
+  background-color: var(--main-color);
+  border: 2px solid var(--secondary-color);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--support-color);
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(33, 52, 72, 0.4), 0 0 20px rgba(84, 119, 146, 0.3);
+  border-color: var(--secondary-color);
+}
+
+/* --- BUTTONS --- */
+button {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* --- INPUTS --- */
+input, select {
+  background: var(--main-color);
+  border: 2px solid var(--secondary-color);
+  color: var(--support-color);
+  padding: 12px;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px rgba(84, 119, 146, 0.3);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* --- TEXT --- */
+h1, h2, h3 {
+  color: var(--main-color);
+  font-weight: 700;
+}
+
+h1 {
+  color: var(--main-color);
+}
+
+/* --- COOL MODALS (POP UPS) --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(148, 180, 193, 0.8); /* Background color semi-transparent */
+  backdrop-filter: blur(8px); /* The "Frosted Glass" effect */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: var(--main-color);
+  border: 2px solid var(--secondary-color);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(33, 52, 72, 0.5);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy pop */
+  color: var(--support-color);
+}
+
+/* Close Button (X) */
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--support-color);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--secondary-color); transform: scale(1.1); }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
